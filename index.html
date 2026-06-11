@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play English</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="book-icon">📖</div>
+      <div>
+        <h1>PLAY ENGLISH</h1>
+        <p>Learn • Translate • Remember</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('level')">Find Your Level</button>
+    <button onclick="showPage('mission')">Daily Mission</button>
+    <button onclick="showPage('lessons')">Lessons</button>
+    <button onclick="showPage('vocab')">Vocabulary</button>
+    <button onclick="showPage('quiz')">Quiz</button>
+    <button onclick="showPage('about')">About</button>
+  </nav>
+
+  <main class="app">
+    <section id="home" class="page active">
+      <div class="card center">
+        <h2>Welcome to Play English</h2>
+        <p>
+          Play English is an AI-based English learning website for Korean university students.
+          It helps users learn useful English sentences, practice Korean translation, remember key vocabulary,
+          and complete small daily missions.
+        </p>
+        <button class="main-btn" onclick="showPage('level')">Start</button>
+      </div>
+    </section>
+
+    <section id="level" class="page">
+      <div class="card">
+        <h2>Find Your Level</h2>
+        <p>Answer these questions. Your recommended level will appear at the bottom.</p>
+
+        <div class="question">
+          <p><b>1.</b> I missed the bus this morning.</p>
+          <select id="q1">
+            <option value="0">Choose an answer</option>
+            <option value="1">나는 오늘 아침 버스를 놓쳤다.</option>
+            <option value="0">나는 오늘 아침 버스를 탔다.</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <p><b>2.</b> I have been studying English for three years.</p>
+          <select id="q2">
+            <option value="0">Choose an answer</option>
+            <option value="1">나는 3년 동안 영어를 공부해 왔다.</option>
+            <option value="0">나는 3년 전에 영어 공부를 끝냈다.</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <p><b>3.</b> Technology has changed the way people communicate.</p>
+          <select id="q3">
+            <option value="0">Choose an answer</option>
+            <option value="1">기술은 사람들이 소통하는 방식을 바꾸었다.</option>
+            <option value="0">기술은 사람들이 소통하지 못하게 했다.</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <p><b>4.</b> Choose the best word: I need to ____ my homework before class.</p>
+          <select id="q4">
+            <option value="0">Choose an answer</option>
+            <option value="1">finish</option>
+            <option value="0">finished</option>
+            <option value="0">finishing</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <p><b>5.</b> What does “run late” mean?</p>
+          <select id="q5">
+            <option value="0">Choose an answer</option>
+            <option value="1">to be behind schedule</option>
+            <option value="0">to run quickly</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <p><b>6.</b> Choose the most natural sentence.</p>
+          <select id="q6">
+            <option value="0">Choose an answer</option>
+            <option value="1">Could you explain that again?</option>
+            <option value="0">Can you explanation again?</option>
+          </select>
+        </div>
+
+        <button class="main-btn" onclick="checkLevel()">Check My Level</button>
+        <div id="levelResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="mission" class="page">
+      <div class="card">
+        <h2>Daily Mission</h2>
+        <p>Complete small tasks every day. English feels easier when you practice in small steps.</p>
+        <ul class="mission-list">
+          <li>✅ Translate 3 sentences</li>
+          <li>✅ Learn 5 key words</li>
+          <li>✅ Listen to 3 sentence audios</li>
+          <li>✅ Complete 1 mini quiz</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="lessons" class="page">
+      <div class="card">
+        <h2>Sentence Lessons</h2>
+        <p>Select your level and study the sentence cards.</p>
+        <div class="level-buttons">
+          <button onclick="loadLesson('beginner')">Beginner</button>
+          <button onclick="loadLesson('intermediate')">Intermediate</button>
+          <button onclick="loadLesson('advanced')">Advanced</button>
+        </div>
+        <div id="lessonArea"></div>
+      </div>
+    </section>
+
+    <section id="vocab" class="page">
+      <div class="card">
+        <h2>Vocabulary Review</h2>
+        <p>These are useful expressions from the lessons.</p>
+        <table>
+          <thead><tr><th>Word / Expression</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody id="vocabTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quiz" class="page">
+      <div class="card">
+        <h2>Mini Quiz</h2>
+        <p>Choose the correct meaning.</p>
+        <p><b>Question:</b> What does “miss the bus” mean?</p>
+        <button onclick="quizAnswer(false)">버스를 타다</button>
+        <button onclick="quizAnswer(true)">버스를 놓치다</button>
+        <p id="quizResult" class="result"></p>
+      </div>
+    </section>
+
+    <section id="about" class="page">
+      <div class="card">
+        <h2>About This Project</h2>
+        <p>
+          I created Play English because many students feel pressure when they study English.
+          This website makes English practice more comfortable by using short missions, level-based lessons,
+          sentence translation, vocabulary review, and audio support.
+        </p>
+        <p>
+          AI tools were used to generate English sentences, vocabulary explanations, quizzes, and pronunciation audio ideas.
+          I reviewed and edited the content so the final product could feel natural and useful for Korean university students.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Play English | AI-Based Interactive English Learning Website</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

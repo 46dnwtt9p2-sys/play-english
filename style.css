@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f6f7fb;color:#263238}
+.hero{background:linear-gradient(135deg,#ff9f1c,#ffbf69);color:white;padding:34px 20px}
+.hero-inner{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:22px}
+.book-icon{font-size:74px}
+h1{font-size:54px;margin:0;letter-spacing:2px}
+.hero p{font-size:20px;margin:8px 0 0}
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:white;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
+button{border:0;border-radius:10px;padding:10px 14px;background:#ffad33;color:white;font-weight:700;cursor:pointer}
+button:hover{background:#f7941e}
+.app{max-width:980px;margin:28px auto;padding:0 18px}
+.page{display:none}
+.page.active{display:block}
+.card{background:white;border-radius:18px;padding:26px;margin-bottom:20px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.center{text-align:center}
+.main-btn{font-size:18px;padding:14px 30px;margin-top:10px}
+.question{padding:14px;border:1px solid #eee;border-radius:12px;margin:12px 0;background:#fffaf3}
+select{padding:10px;border:1px solid #ddd;border-radius:8px;min-width:260px}
+.result{margin-top:16px;font-weight:700;color:#0d47a1}
+.mission-list li{font-size:18px;margin:12px 0}
+.level-buttons{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.lesson-card{border-left:6px solid #ffad33;background:#fffaf3;padding:18px;border-radius:12px;margin:16px 0}
+.audio-btn{background:#263238;margin-bottom:8px}
+textarea{width:100%;min-height:70px;border:1px solid #ddd;border-radius:10px;padding:12px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;border-bottom:1px solid #eee;text-align:left}
+th{background:#fff1dc}
+footer{text-align:center;color:#777;padding:30px}
+@media(max-width:650px){h1{font-size:36px}.book-icon{font-size:48px}.hero-inner{align-items:flex-start}}
